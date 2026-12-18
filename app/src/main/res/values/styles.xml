@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/paper_accent</item>
+        <item name="colorOnPrimary">@color/paper_bg</item>
+        <item name="colorSecondary">@color/paper_accent</item>
+        <item name="colorOnSecondary">@color/paper_bg</item>
+        <item name="colorSurface">@color/paper_bg</item>
+        <item name="colorOnSurface">@color/paper_ink</item>
+        <item name="colorSurfaceVariant">@color/paper_surface</item>
+        <item name="colorOnSurfaceVariant">@color/paper_muted</item>
+        <item name="colorOutline">@color/paper_line</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">@color/paper_accent</item>
+        <item name="android:statusBarColor">@color/paper_bg</item>
+        <item name="android:navigationBarColor">@color/paper_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/paper_bg</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+
+    <style name="DialogPaper" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/paper_surface</item>
+        <item name="colorOnSurface">@color/paper_ink</item>
+        <item name="colorPrimary">@color/paper_accent</item>
+    </style>
+
+    <style name="DialogNight" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/night_surface</item>
+        <item name="colorOnSurface">@color/night_text</item>
+        <item name="colorPrimary">@color/night_accent</item>
+    </style>
+</resources>

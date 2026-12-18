@@ -1,0 +1,89 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.ishar.quran'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.ishar.quran'
+        minSdk 23
+        targetSdk 35
+        versionCode 7
+        versionName '2.0.4'
+    }
+
+    signingConfigs {
+        debug {
+            storeFile file('../signing/android-debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+        release {
+            storeFile file('../signing/android-debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.debug }
+        release { signingConfig signingConfigs.release }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// Zero-TCP build workaround: Gradle's javac worker daemon cannot phone home on
+// this machine, so compile Java with the JDK javac binary as a plain process.
+afterEvaluate {
+    new ArrayList(tasks.withType(JavaCompile)).each { task ->
+        def variant = task.name.replace('compile', '').replace('JavaWithJavac', '')
+        def srcFiles = task.source.files
+        def destDir = task.destinationDirectory
+        def cp = task.classpath
+        def boot = task.options.bootstrapClasspath
+        def external = tasks.create("compileExternal${variant}") {
+            inputs.files(srcFiles)
+            doLast {
+                def sources = srcFiles.findAll { it.name.endsWith('.java') }
+                        .collect { it.absolutePath }
+                if (sources.isEmpty()) return
+                destDir.get().asFile.mkdirs()
+                def args = ['javac', '-encoding', 'UTF-8', '-source', '17', '-target', '17',
+                            '-d', destDir.get().asFile.absolutePath]
+                def classpath = (cp.files + (boot ? boot.files : [])).join(File.pathSeparator)
+                if (!classpath.isEmpty()) args += ['-cp', classpath]
+                args += sources
+                exec { commandLine args }
+            }
+        }
+        external.dependsOn(task.taskDependencies.getDependencies(task))
+        task.enabled = false
+        // 2.0.2: the unit-test compile reads the main classes through the
+        // bundle jar, so the bundle tasks must also wait for the external
+        // compile — otherwise a new main class (e.g. Reciters) is missing
+        // from the stale jar and test compilation fails. Only the MAIN
+        // variant's external task may gate the bundle: the test external
+        // tasks themselves depend on the bundle jar, so gating it on them
+        // would be a circular dependency.
+        boolean mainVariant = task.name == 'compileDebugJavaWithJavac'
+                || task.name == 'compileReleaseJavaWithJavac'
+        tasks.matching { (it.name.toLowerCase().contains('dex') || it.name.startsWith('test')
+                || (mainVariant && it.name.toLowerCase().contains('bundle')))
+                && !it.name.contains('External') }
+                .all { it.dependsOn(external) }
+    }
+}

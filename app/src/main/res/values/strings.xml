@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Al Quran Indonesia</string>
+    <string name="font_size_label">%1$s · %2$d sp</string>
+    <string name="reading_location">Surah %1$d · Juz %2$d · Ayat %3$d</string>
+    <string name="tv_fit_no_display">Hubungkan TV untuk mengukur batas aman dari ruang layarnya. Ukuran TV tetap terpisah dari ponsel.</string>
+    <string name="tv_fit_ok">Al-Baqarah 2:282 muat satu layar pada ukuran saat ini. Terjemahan ikut diperhitungkan meski disembunyikan.</string>
+    <string name="tv_fit_needs_adjustment">Kombinasi ukuran saat ini belum muat penuh. Kurangi ukuran huruf; nilai tidak akan diubah otomatis.</string>
+</resources>

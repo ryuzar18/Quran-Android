@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mushaf kertas. Nilai yang sama dipakai di Ui.java; ubah keduanya bersamaan. -->
+    <color name="paper_bg">#F7F1E3</color>
+    <color name="paper_surface">#FFFBF0</color>
+    <color name="paper_ink">#1C1A15</color>
+    <color name="paper_muted">#5C5648</color>
+    <color name="paper_accent">#14532D</color>
+    <color name="paper_line">#D8CFBB</color>
+    <color name="night_bg">#12100C</color>
+    <color name="night_surface">#1A1712</color>
+    <color name="night_text">#F2EAD8</color>
+    <color name="night_muted">#C4B89E</color>
+    <color name="night_accent">#8FCB9B</color>
+    <color name="night_line">#6B5F45</color>
+    <color name="ic_launcher_background">#122D34</color>
+</resources>
