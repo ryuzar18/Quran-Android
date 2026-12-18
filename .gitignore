@@ -8,3 +8,4 @@ app/build/
 *.aab
 .DS_Store
 signing/
+key.properties
